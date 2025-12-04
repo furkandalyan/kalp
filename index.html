@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kalp Neon Yolculuk</title>
 
 <style>
@@ -15,10 +16,11 @@
         align-items: center;
         font-family: "Poppins", sans-serif;
         position: relative;
+        touch-action: manipulation;
     }
 
     svg {
-        width: 650px;
+        width: min(80vw, 500px);   /* Mobilde otomatik küçülme */
         transition: 3s ease-in-out;
         filter: drop-shadow(0 0 16px #ff8ce8);
         position: absolute;
@@ -27,7 +29,7 @@
 
     path {
         stroke: #ffe3fa;
-        stroke-width: 7;
+        stroke-width: 5;   /* Mobil için daha ince çizgi */
         fill: none;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -59,12 +61,11 @@
         100% { filter: drop-shadow(0 0 120px #ff8ce8); }
     }
 
-    /* BANA TIKLA */
     #clickText {
         position: absolute;
         color: #ffbaf7;
-        font-size: 34px;
-        bottom: 60px;
+        font-size: min(7vw, 30px);
+        bottom: min(12vh, 60px);
         opacity: 0;
         transition: .6s ease;
         cursor: pointer;
@@ -72,18 +73,16 @@
         z-index: 5;
     }
 
-    /* Zoom efekti */
     .zoomIn {
-        transform: scale(9);
+        transform: scale(6); /* Mobilde daha az büyütme */
         opacity: 0;
         filter: blur(10px);
     }
 
-    /* Parçacıklar */
     .particle {
         position: absolute;
-        width: 6px;
-        height: 6px;
+        width: 5px;
+        height: 5px;
         background: #ff8ce8;
         border-radius: 50%;
         pointer-events: none;
@@ -96,15 +95,17 @@
         100% { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; }
     }
 
-    /* Zoom sonrası çıkan romantik yazı */
     #finalText {
         position: absolute;
         color: #ffccf7;
-        font-size: 48px;
+        font-size: min(9vw, 42px);
         text-shadow: 0 0 20px #ff8ce8;
         opacity: 0;
         transition: 1.7s ease;
         z-index: 10;
+        text-align: center;
+        width: 100%;
+        padding: 20px;
     }
 
 </style>
@@ -112,33 +113,31 @@
 
 <body>
 
-<!-- Büyük NEON kalp -->
+<!-- NEON KALP -->
 <svg id="heart" viewBox="0 0 600 500">
     <path d="M300 450
              C-100 120, 150 -80, 300 130
              C450 -80, 700 120, 300 450"/>
 </svg>
 
-<!-- Bana tıkla -->
+<!-- BANA TIKLA -->
 <div id="clickText">Bana Tıkla</div>
 
-<!-- Zoom sonrası yazı -->
-<div id="finalText">Seni Çok Seviyorum</div>
+<!-- SON YAZI -->
+<div id="finalText">Kalbinin İçine Yolculuk…</div>
 
 <script>
-/* Çizgi uzunluklarını ayarla */
 document.querySelectorAll("path").forEach(p => {
     const len = p.getTotalLength();
     p.style.setProperty("--len", len);
 });
 
-/* Çizim bitince kalp parlasın + buton görünsün */
 setTimeout(() => {
     document.getElementById("heart").classList.add("glow");
     document.getElementById("clickText").style.opacity = 1;
 }, 9000);
 
-/* PARÇACIK ÜRETİCİ */
+/* Parçacık efekti */
 function spawnParticles(x, y) {
     for (let i = 0; i < 25; i++) {
         let p = document.createElement("div");
@@ -147,7 +146,7 @@ function spawnParticles(x, y) {
         p.style.top = y + "px";
 
         const angle = Math.random() * Math.PI * 2;
-        const dist = 200 + Math.random() * 200;
+        const dist = 150 + Math.random() * 150;
 
         p.style.setProperty("--x", Math.cos(angle) * dist + "px");
         p.style.setProperty("--y", Math.sin(angle) * dist + "px");
@@ -157,25 +156,20 @@ function spawnParticles(x, y) {
     }
 }
 
-/* TIKLANINCA ZOOM + PARÇACIK + SON YAZI */
+/* TIKLANINCA */
 document.getElementById("clickText").onclick = () => {
     const heart = document.getElementById("heart");
     heart.classList.add("zoomIn");
 
-    // parçacıklar kalpten fırlasın
+    // parçacık patlaması
     const box = heart.getBoundingClientRect();
-    const centerX = box.left + box.width / 2;
-    const centerY = box.top + box.height / 2;
-    spawnParticles(centerX, centerY);
+    spawnParticles(box.left + box.width / 2, box.top + box.height / 2);
 
-    // yazıyı yok et
     document.getElementById("clickText").style.opacity = 0;
 
-    // final romantik yazıyı göster
     setTimeout(() => {
-        const ft = document.getElementById("finalText");
-        ft.style.opacity = 1;
-    }, 1800);
+        document.getElementById("finalText").style.opacity = 1;
+    }, 1500);
 };
 </script>
 
