@@ -20,7 +20,7 @@
     }
 
     svg {
-        width: min(80vw, 500px);   /* Mobilde otomatik küçülme */
+        width: min(80vw, 500px);
         transition: 3s ease-in-out;
         filter: drop-shadow(0 0 16px #ff8ce8);
         position: absolute;
@@ -29,7 +29,7 @@
 
     path {
         stroke: #ffe3fa;
-        stroke-width: 5;   /* Mobil için daha ince çizgi */
+        stroke-width: 5;
         fill: none;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -41,9 +41,7 @@
             neon 2s ease-in-out infinite;
     }
 
-    @keyframes draw {
-        to { stroke-dashoffset: 0; }
-    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
 
     @keyframes neon {
         0%   { stroke: #ffe3fa; filter: drop-shadow(0 0 6px #ffbaf2); }
@@ -61,11 +59,12 @@
         100% { filter: drop-shadow(0 0 120px #ff8ce8); }
     }
 
+    /* BANA TIKLA — MOBILDE DAHA ÜSTE ALDIM VE BÜYÜTTÜM */
     #clickText {
         position: absolute;
         color: #ffbaf7;
-        font-size: min(7vw, 30px);
-        bottom: min(12vh, 60px);
+        font-size: min(8vw, 34px);
+        bottom: min(18vh, 90px);   /* telefonda daha yukarı */
         opacity: 0;
         transition: .6s ease;
         cursor: pointer;
@@ -74,7 +73,7 @@
     }
 
     .zoomIn {
-        transform: scale(6); /* Mobilde daha az büyütme */
+        transform: scale(6);
         opacity: 0;
         filter: blur(10px);
     }
@@ -95,10 +94,11 @@
         100% { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; }
     }
 
+    /* SONDA GÖRÜNEN MESAJ */
     #finalText {
         position: absolute;
         color: #ffccf7;
-        font-size: min(9vw, 42px);
+        font-size: min(10vw, 50px);
         text-shadow: 0 0 20px #ff8ce8;
         opacity: 0;
         transition: 1.7s ease;
@@ -107,24 +107,20 @@
         width: 100%;
         padding: 20px;
     }
-
 </style>
 </head>
 
 <body>
 
-<!-- NEON KALP -->
 <svg id="heart" viewBox="0 0 600 500">
     <path d="M300 450
              C-100 120, 150 -80, 300 130
              C450 -80, 700 120, 300 450"/>
 </svg>
 
-<!-- BANA TIKLA -->
 <div id="clickText">Bana Tıkla</div>
 
-<!-- SON YAZI -->
-<div id="finalText">Kalbinin İçine Yolculuk…</div>
+<div id="finalText">Seni Çok Seviyorum ❤️</div>
 
 <script>
 document.querySelectorAll("path").forEach(p => {
@@ -137,7 +133,6 @@ setTimeout(() => {
     document.getElementById("clickText").style.opacity = 1;
 }, 9000);
 
-/* Parçacık efekti */
 function spawnParticles(x, y) {
     for (let i = 0; i < 25; i++) {
         let p = document.createElement("div");
@@ -156,12 +151,10 @@ function spawnParticles(x, y) {
     }
 }
 
-/* TIKLANINCA */
 document.getElementById("clickText").onclick = () => {
     const heart = document.getElementById("heart");
     heart.classList.add("zoomIn");
 
-    // parçacık patlaması
     const box = heart.getBoundingClientRect();
     spawnParticles(box.left + box.width / 2, box.top + box.height / 2);
 
@@ -175,3 +168,4 @@ document.getElementById("clickText").onclick = () => {
 
 </body>
 </html>
+
